@@ -1,0 +1,6 @@
+{
+  "name": "Meridian SME Credit Assessment System",
+  "description": "Stakeholder prototype and modular credit assessment platform for Meridian Community Bank featuring all 10 system modules, role-based access control, cash-flow analysis, risk evidence, and the customer portal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
