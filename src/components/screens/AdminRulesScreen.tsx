@@ -294,6 +294,53 @@ export const AdminRulesScreen: React.FC = () => {
           ))}
         </div>
       </div>
+
+      {/* Appendix E.1 Role Permissions Matrix */}
+      <div className="rounded-xl border border-slate-800/90 bg-[#111827] overflow-hidden">
+        <div className="p-4 border-b border-slate-800">
+          <h2 className="font-display text-sm font-semibold text-slate-100">
+            Role permissions by table (Appendix E.1)
+          </h2>
+          <p className="text-xs text-slate-400 mt-0.5">
+            C Create · R Read · U Update · N None — enforced by the central permission module across all 10 modules.
+          </p>
+        </div>
+        <div className="overflow-x-auto">
+          <table className="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr className="border-b border-slate-800 text-slate-400 bg-[#0E1525]">
+                <th className="py-2.5 px-4 font-medium">Data / Tables</th>
+                <th className="py-2.5 px-4 font-medium">Credit officer</th>
+                <th className="py-2.5 px-4 font-medium">SME Credit Manager</th>
+                <th className="py-2.5 px-4 font-medium">Risk &amp; compliance</th>
+                <th className="py-2.5 px-4 font-medium">IT administrator</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-800/70">
+              {[
+                ['business, application', 'C R U (own and assigned)', 'R', 'R', 'N'],
+                ['document, transaction', 'C R U', 'R', 'R', 'N'],
+                ['checklist_result, cashflow_summary, risk_indicator', 'R (written by functions)', 'R', 'R', 'N'],
+                ['decision, override_record', 'R; written only by recordDecision', 'R; written by function', 'R', 'N'],
+                ['status_history', 'R', 'R', 'R', 'N'],
+                ['indicator_rule, checklist_item', 'R', 'R', 'R; approve changes', 'C U (needs approval)'],
+                ['app_user, role', 'R (own)', 'R', 'R (own)', 'C R U'],
+                ['audit_event', 'R (own actions)', 'R', 'R', 'R (technical events only)'],
+              ].map(([tbl, co, cm, rc, it]) => (
+                <tr key={tbl}>
+                  <td className="py-2.5 px-4 font-mono text-sky-300">{tbl}</td>
+                  <td className="py-2.5 px-4 text-slate-200">{co}</td>
+                  <td className="py-2.5 px-4 text-slate-200">{cm}</td>
+                  <td className="py-2.5 px-4 text-slate-200">{rc}</td>
+                  <td className={`py-2.5 px-4 ${it === 'N' ? 'text-rose-400 font-mono' : 'text-slate-200'}`}>
+                    {it}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
     </div>
   );
 };

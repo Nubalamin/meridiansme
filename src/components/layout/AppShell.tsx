@@ -27,7 +27,7 @@ interface NavItem {
 }
 
 const ALL_NAV_ITEMS: NavItem[] = [
-  { id: 'modules_overview', label: 'All 10 Modules', moduleTag: 'Map', Icon: LayoutGrid },
+  { id: 'modules_overview', label: 'System modules architecture', moduleTag: '1–10', Icon: LayoutGrid },
   { id: 'work_queue', label: 'Work queue', moduleTag: 'M7', Icon: FolderKanban },
   { id: 'new_application', label: 'New application', moduleTag: 'M1', Icon: FilePlus2 },
   { id: 'application_detail', label: 'Application workspace', moduleTag: 'M1–M6', Icon: CheckSquare },
@@ -40,7 +40,7 @@ const ALL_NAV_ITEMS: NavItem[] = [
 ];
 
 const VIEW_TITLES: Record<NavViewId, string> = {
-  modules_overview: 'System Modules Directory (1–10)',
+  modules_overview: 'System modules architecture',
   work_queue: 'Work queue',
   new_application: 'New application',
   application_detail: 'Application workspace',
@@ -128,7 +128,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                   navigateTo(item.id);
                   setMobileOpen(false);
                 }}
-                className={`w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors cursor-pointer ${
+                className={`w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-lg text-[13px] font-medium transition-colors cursor-pointer ${
                   active
                     ? 'bg-sky-500/15 text-sky-300 border border-sky-500/30'
                     : 'text-slate-300 hover:bg-slate-800/60 hover:text-slate-100 border border-transparent'
@@ -226,7 +226,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
   return (
     <div className="min-h-screen bg-[#0B111E] text-slate-100 flex">
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:block w-[264px] shrink-0 sticky top-0 h-screen">
+      <aside className="hidden lg:block w-[276px] shrink-0 sticky top-0 h-screen">
         {sidebarContent}
       </aside>
 

@@ -94,7 +94,7 @@ export const CreditStoreProvider: React.FC<{ children: React.ReactNode }> = ({ c
   const [db, setDb] = useState<CreditDatabase>(() => loadInitialDb());
   const [session, setSession] = useState<ActiveSession | null>(() => loadInitialSession(db));
   const [activeView, setActiveView] = useState<NavViewId>(() =>
-    session ? defaultViewForRole(session.role) : 'work_queue'
+    session?.kind === 'customer' ? 'customer_portal' : 'modules_overview'
   );
   const [selectedAppRef, setSelectedAppRef] = useState<string>('MCB-0003');
   const [activeAppTab, setActiveAppTab] = useState<ApplicationTabId>('checklist');
